@@ -27,7 +27,7 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
             Developer &amp;
           </span>
           <span className="block text-[14vw] sm:text-[13vw] md:text-[11.8vw] font-black tracking-tighter text-white/95 uppercase leading-[0.88] select-none drop-shadow-md">
-            Engineer
+            Undergrad
           </span>
         </motion.div>
       </div>

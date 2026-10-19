@@ -22,7 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenContact }) => {
       {/* Intro statement on the right */}
       <div className="flex flex-col md:items-end text-white/75 max-w-md font-sans leading-relaxed text-xs sm:text-[13px] md:text-right">
         <p>
-          Passionate Engineer &amp; Full-Stack Developer, dedicated to crafting
+          Passionate CSE Undergrad &amp; Full-Stack Developer, dedicated to crafting
           high-performance backends and autonomous embedded systems.
         </p>
         <button
