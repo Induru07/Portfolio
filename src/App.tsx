@@ -25,13 +25,14 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#f8f9fa] text-neutral-900 flex flex-col justify-between selection:bg-[#3b66ff] selection:text-white relative">
-      {/* Top Header / Brand Bar */}
-      <Navbar onOpenContact={() => setIsContactModalOpen(true)} />
+      {/* Top Studio Gray Hero Section (matching Figma layout) */}
+      <div className="w-full hero-bg-studio relative overflow-hidden">
+        <Navbar onOpenContact={() => setIsContactModalOpen(true)} />
+        <Hero onScrollToProjects={handleScrollToProjects} />
+      </div>
 
       {/* Main Content Sections */}
       <main className="w-full flex-1">
-        {/* Hero Section with Large Typographic Backdrop & Centered Portrait */}
-        <Hero onScrollToProjects={handleScrollToProjects} />
 
         {/* About Section: 2 Columns */}
         <About onOpenContact={() => setIsContactModalOpen(true)} />
