@@ -16,7 +16,7 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
       {/* ======================================================== */}
       {/* LAYER 1: Background Solid White Typography Behind Photo  */}
       {/* ======================================================== */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 pb-16 sm:pb-20 md:pb-28 overflow-hidden">
+      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 pb-16 sm:pb-24 md:pb-32 overflow-hidden">
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -63,46 +63,25 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
       </div>
 
       {/* ======================================================== */}
-      {/* LAYER 2: Central Portrait (Seamless Studio Gray Blend)    */}
+      {/* LAYER 2: Transparent Portrait IN FRONT of Letters         */}
+      {/* Zero letters on top, pure cutout in front of text        */}
       {/* ======================================================== */}
       <motion.div
         initial={{ opacity: 0, y: 35 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-2xl sm:max-w-3xl md:max-w-4xl lg:max-w-5xl mx-auto flex flex-col items-center justify-end"
+        className="relative z-10 w-full max-w-xl sm:max-w-2xl md:max-w-3xl lg:max-w-4xl mx-auto flex flex-col items-center justify-end"
       >
         <div className="relative group w-full flex justify-center">
-          {/* Portrait Container with feathered vignette mask */}
-          <div className="relative w-full h-[64vh] sm:h-[72vh] md:h-[80vh] lg:h-[84vh] max-h-[880px] hero-vignette-blend overflow-hidden flex items-end justify-center">
-            <img
-              src="/induru-potrait.jpeg"
-              alt={portfolioData.profile.name}
-              className="w-full h-full object-cover object-[50%_20%] sm:object-[50%_18%] grayscale contrast-105 transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.01]"
-              loading="eager"
-              fetchPriority="high"
-            />
-          </div>
+          <img
+            src="/induru-potrait.png"
+            alt={portfolioData.profile.name}
+            className="w-full h-auto max-h-[72vh] sm:max-h-[80vh] md:max-h-[85vh] object-contain object-bottom drop-shadow-2xl transition-all duration-700"
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
       </motion.div>
-
-      {/* ======================================================== */}
-      {/* LAYER 3: Foreground Stroke Typography (Overlay Effect)    */}
-      {/* ======================================================== */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-20 pb-16 sm:pb-20 md:pb-28 overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-          className="whitespace-nowrap text-center w-full px-2"
-        >
-          <span className="block text-[15vw] sm:text-[14vw] md:text-[12.8vw] font-black tracking-tighter hero-text-stroke-white uppercase leading-[0.88] select-none">
-            Developer &amp;
-          </span>
-          <span className="block text-[14vw] sm:text-[13vw] md:text-[11.8vw] font-black tracking-tighter hero-text-stroke-white uppercase leading-[0.88] select-none">
-            Engineer
-          </span>
-        </motion.div>
-      </div>
 
       {/* Floating Discipline Badge (Bottom Center) */}
       <div className="relative z-20 mb-4 sm:mb-6 flex items-center justify-center pointer-events-none">
