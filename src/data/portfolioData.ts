@@ -9,7 +9,17 @@ export interface Project {
   liveUrl?: string;
   githubUrl: string;
   featured: boolean;
+  visible: boolean;
   highlights?: string[];
+  caseStudy?: {
+    objective: string;
+    localization: string;
+    unreliableEstimate: string;
+    reproductionCommand: string;
+    reproductionNote: string;
+    sourceUrl?: string;
+    sourceLabel?: string;
+  };
   accentColor?: string;
 }
 
@@ -99,8 +109,9 @@ export const portfolioData: PortfolioData = {
       tags: ["Java", "Spring Boot", "PostgreSQL", "REST APIs", "Transaction Management"],
       image: "/projects/snipme.svg",
       liveUrl: "https://snipme.induru.dev",
-      githubUrl: "https://github.com/Induru07/snip-me",
+      githubUrl: "https://github.com/MDSCJ/SNIP_ME",
       featured: true,
+      visible: true,
       highlights: [
         "Concurrency-safe repository locking avoiding race-condition double bookings",
         "Spring Security JWT authentication with granular role-based access control",
@@ -118,8 +129,9 @@ export const portfolioData: PortfolioData = {
       tags: ["Node.js", "Express.js", "JavaScript", "MongoDB", "Real-time Alerts"],
       image: "/projects/resqlink.svg",
       liveUrl: "https://resqlink.induru.dev",
-      githubUrl: "https://github.com/Induru07/resqlink",
+      githubUrl: "https://github.com/Induru07/ResQlink",
       featured: true,
+      visible: true,
       highlights: [
         "Geospatial queries for locating nearest relief hubs and survivor supply needs",
         "Real-time resource allocation and automated dispatch management",
@@ -139,6 +151,7 @@ export const portfolioData: PortfolioData = {
       liveUrl: "https://micromouse.induru.dev",
       githubUrl: "https://github.com/Induru07/micromouse-robot",
       featured: true,
+      visible: false,
       highlights: [
         "Closed-loop PID angular velocity and distance control using hardware encoder interrupts",
         "Floodfill maze solving algorithm with dynamic cost recalculation",
@@ -149,20 +162,36 @@ export const portfolioData: PortfolioData = {
     {
       id: "amr-warehouse-sim",
       title: "AMR Warehouse Simulation",
-      shortDescription: "PyBullet mobile robot simulation with SLAM and particle filter localization.",
+      shortDescription: "PyBullet warehouse AMR that follows A* routes using encoder odometry, LiDAR particle-filter corrections, and reactive obstacle avoidance.",
       fullDescription:
-        "Advanced simulation of an Autonomous Mobile Robot (AMR) navigating warehouse obstacles in PyBullet. Operates without ground-truth odometry shortcuts, relying purely on simulated LiDAR, wheel odometry noise models, and particle filter localization.",
+        "A simulated Husky AMR navigates warehouse maps toward random goals or pick-and-drop targets. Its autonomy loop combines A* path planning, encoder odometry, LiDAR-based Monte Carlo localization, and reactive obstacle avoidance; robot-pose ground truth is reserved for simulated sensor generation, logging, and debug metrics rather than planning or control decisions.",
       category: "Simulation & Autonomous Systems",
       tags: ["Python", "PyBullet", "SLAM", "Particle Filter", "Sensor Fusion"],
       image: "/projects/amr.svg",
       liveUrl: "https://amr.induru.dev",
-      githubUrl: "https://github.com/Induru07/amr-warehouse-sim",
+      githubUrl: "https://github.com/Induru07/pybulletLAb",
       featured: true,
+      visible: true,
       highlights: [
-        "Monte Carlo Localization (Particle Filter) under non-Gaussian sensor noise",
-        "2D Grid Occupancy SLAM mapping with ray-casting LiDAR emulation",
-        "Dynamic A* trajectory planning avoiding moving warehouse equipment",
+        "A* planning on an inflated occupancy grid, with a raw-grid fallback when clearance inflation blocks a route",
+        "Position-only particle-filter corrections gated by cluster confidence and agreement with encoder odometry",
+        "Recovery via 1% random free-space particle injection and a 120-ray LiDAR sweep every fifth scan",
       ],
+      caseStudy: {
+        objective:
+          "Move a differential-drive Husky through warehouse aisles to seeded random goals or queued pick-and-drop targets while following planned paths and reacting to walls and dynamic obstacles.",
+        localization:
+          "Each control cycle integrates left and right wheel-joint angles into differential-drive odometry. The same translation and rotation deltas predict 800 particles; a simulated LiDAR scan scores them, and the best-supported 1.5 m cluster provides a position correction. The controller follows its A* path from the corrected odometry pose and uses front, left, and right LiDAR sectors for reactive wall avoidance.",
+        unreliableEstimate:
+          "A particle-filter correction is rejected unless its best cluster holds more than 5% of the weight and lies within 5 m of odometry, so control falls back to encoder odometry instead of jumping to a weak or aliased mode. Recovery continues by replacing 1% of particles with random free-space samples and using a denser 120-ray LiDAR sweep every fifth scan.",
+        reproductionCommand:
+          "python -m lab4.main --map warehouse_small --nav --goal_random --humans 2 --direct --seed 42",
+        reproductionNote:
+          "Run from the repository root after installing NumPy, PyBullet, and Matplotlib. This is the repository's documented seeded, headless warehouse scenario.",
+        sourceUrl:
+          "https://github.com/Induru07/pybulletLAb/blob/master/lab4/agent.py#L264-L380",
+        sourceLabel: "Inspect localization loop",
+      },
       accentColor: "#10b981",
     },
     {
@@ -175,8 +204,9 @@ export const portfolioData: PortfolioData = {
       tags: ["VHDL", "Xilinx Vivado", "Digital Logic", "Computer Architecture", "RTL"],
       image: "/projects/nanoprocessor.svg",
       liveUrl: "https://nanoprocessor.induru.dev",
-      githubUrl: "https://github.com/Induru07/4bit-nanoprocessor",
+      githubUrl: "https://github.com/Induru07/CODD-Nanopeocessor-project",
       featured: false,
+      visible: true,
       highlights: [
         "Complete RTL schematic synthesis and waveform behavioral simulation",
         "Hardware-level instruction decoding for arithmetic and conditional branching",
@@ -194,8 +224,9 @@ export const portfolioData: PortfolioData = {
       tags: ["Python", "FastAPI", "React", "Medical NLP", "Hackathon Project"],
       image: "/projects/agentrix.svg",
       liveUrl: "https://agentrix.induru.dev",
-      githubUrl: "https://github.com/Induru07/agentrix-summarizer",
+      githubUrl: "https://github.com/Agentrix-ComES/AGENTRIX26-TEAM17-MaveRiX",
       featured: false,
+      visible: true,
       highlights: [
         "12-hour rapid ideation, system design, and production deployment sprint",
         "Multi-agent prompt orchestration for clinical terminology extraction and validation",

@@ -11,9 +11,13 @@ interface ProjectsProps {
 export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
   const [showAll, setShowAll] = useState(false);
 
+  const visibleProjects = portfolioData.projects.filter(
+    (project) => project.visible,
+  );
+
   const displayedProjects = showAll
-    ? portfolioData.projects
-    : portfolioData.projects.slice(0, 4);
+    ? visibleProjects
+    : visibleProjects.filter((project) => project.featured);
 
   return (
     <section id="projects" className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-24">
@@ -45,8 +49,19 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group flex flex-col cursor-pointer"
+              className="group flex flex-col cursor-pointer rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b66ff] focus-visible:ring-offset-4"
               onClick={() => onSelectProject(project)}
+              onKeyDown={(event) => {
+                if (event.target !== event.currentTarget) return;
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  onSelectProject(project);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-haspopup="dialog"
+              aria-label={`Open details for ${project.title}`}
             >
               {/* Image Preview Container */}
               <div className="relative aspect-[16/10] w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-neutral-900 border border-neutral-200/80 shadow-sm transition-all duration-500 group-hover:shadow-xl group-hover:border-neutral-400 group-hover:-translate-y-1">
@@ -142,7 +157,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
           <span>
             {showAll
               ? 'Show Featured Projects Only'
-              : `+ Explore All (${portfolioData.projects.length}) Projects`}
+              : `+ Explore All (${visibleProjects.length}) Projects`}
           </span>
         </button>
       </div>

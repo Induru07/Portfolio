@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles } from 'lucide-react';
+import { ArrowDown, Download } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 interface HeroProps {
@@ -16,7 +16,10 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
       {/* ======================================================== */}
       {/* LAYER 1: Background Solid White Typography Behind Photo  */}
       {/* ======================================================== */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 pb-16 sm:pb-24 md:pb-32 overflow-hidden">
+      <div
+        className="hero-background-type absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-0 pb-16 sm:pb-24 md:pb-32 overflow-hidden"
+        aria-hidden="true"
+      >
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -32,33 +35,54 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
         </motion.div>
       </div>
 
-      {/* Floating Explore Indicator (Top Right) */}
-      <div className="absolute right-6 sm:right-12 md:right-20 lg:right-28 top-6 sm:top-10 z-30">
-        <motion.button
-          onClick={onScrollToProjects}
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.95 }}
-          className="relative w-13 h-13 sm:w-16 sm:h-16 rounded-full border border-white/30 bg-white/15 backdrop-blur-md shadow-lg flex items-center justify-center group cursor-pointer transition-all hover:bg-white hover:border-white hover:text-neutral-900 text-white"
-          aria-label="Scroll to explore projects"
-        >
-          <ArrowDown className="w-5 h-5 transition-transform duration-300 group-hover:translate-y-1 group-hover:text-neutral-900" />
-          <span className="sr-only">Explore Projects</span>
-        </motion.button>
-      </div>
-
-      {/* Status Pill Badge (Top Left) */}
-      <div className="absolute left-6 sm:left-12 md:left-20 lg:left-28 top-6 sm:top-10 z-30 hidden sm:block">
+      {/* Accessible identity and primary portfolio action */}
+      <div className="absolute inset-x-0 top-5 sm:top-8 z-30 px-6 sm:px-8 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-mono text-white/90 shadow-sm flex items-center gap-2"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.65, ease: 'easeOut' }}
+          className="w-full max-w-7xl mx-auto flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>CSE @ University of Moratuwa</span>
+          <div className="max-w-xl text-white drop-shadow-md">
+            <span className="inline-flex items-center gap-2 mb-2 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-white/80">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              Software Engineering &amp; Robotics
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none">
+              Induru Adeesha
+            </h1>
+            <p className="mt-3 max-w-lg text-sm sm:text-base leading-relaxed text-white/90">
+              Computer Science &amp; Engineering undergraduate at the University of
+              Moratuwa. I build backend systems and autonomous robots.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 sm:mt-2">
+            <motion.a
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault();
+                onScrollToProjects();
+              }}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="group inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-4 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white hover:text-neutral-900"
+            >
+              <span>View projects</span>
+              <ArrowDown className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </motion.a>
+
+            <motion.a
+              href="/Induru%20Adeesha%20Walliwala%20Gamage%20CV%20.pdf"
+              download="Induru-Adeesha-CV.pdf"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="group inline-flex items-center gap-2 rounded-full border border-white/35 bg-neutral-900/75 px-4 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-neutral-900"
+            >
+              <span>Download CV</span>
+              <Download className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </motion.a>
+          </div>
         </motion.div>
       </div>
 
@@ -75,26 +99,13 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
         <div className="relative group w-full flex justify-center">
           <img
             src="/induru-potrait.png"
-            alt={portfolioData.profile.name}
+            alt={`Portrait of ${portfolioData.profile.name}`}
             className="w-full h-auto max-h-[72vh] sm:max-h-[80vh] md:max-h-[85vh] object-contain object-bottom drop-shadow-2xl transition-all duration-700"
             loading="eager"
             fetchPriority="high"
           />
         </div>
       </motion.div>
-
-      {/* Floating Discipline Badge (Bottom Center) */}
-      <div className="relative z-20 mb-4 sm:mb-6 flex items-center justify-center pointer-events-none">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/25 shadow-md text-xs font-mono text-white"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-white" />
-          <span>Full-Stack Architecture • Autonomous Robotics</span>
-        </motion.div>
-      </div>
     </section>
   );
 };
