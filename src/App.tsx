@@ -11,8 +11,19 @@ import { Footer } from './components/Footer';
 import { ProjectModal } from './components/ProjectModal';
 import { ContactModal } from './components/ContactModal';
 import { Project } from './data/portfolioData';
+import { HirePage } from './pages/HirePage';
 
 export function App() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  if (path === '/hire') {
+    return <HirePage />;
+  }
+
+  return <PortfolioHome />;
+}
+
+function PortfolioHome() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 

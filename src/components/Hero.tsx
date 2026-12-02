@@ -44,10 +44,23 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
           className="w-full max-w-7xl mx-auto flex flex-col items-start gap-4 sm:flex-row sm:items-start sm:justify-between"
         >
           <div className="max-w-xl text-white drop-shadow-md">
-            <span className="inline-flex items-center gap-2 mb-2 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-white/80">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              Software Engineering &amp; Robotics
-            </span>
+            <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-white/80 sm:text-xs">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                Software Engineering &amp; Robotics
+              </span>
+              <a
+                href="/hire"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-neutral-900/35 px-3 py-1.5 text-[11px] font-medium text-white/90 shadow-sm backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-neutral-900/55 hover:text-white"
+              >
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                Available for freelance projects
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none">
               Induru Adeesha
             </h1>

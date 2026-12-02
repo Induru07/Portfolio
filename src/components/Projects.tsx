@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ExternalLink, Sparkles } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { portfolioData, Project } from '../data/portfolioData';
 
@@ -160,6 +160,18 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
               : `+ Explore All (${visibleProjects.length}) Projects`}
           </span>
         </button>
+      </div>
+
+      <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-3xl bg-[#09090b] p-6 text-white sm:mt-16 sm:flex-row sm:items-center sm:p-8">
+        <p className="max-w-2xl text-lg font-semibold leading-snug tracking-tight sm:text-xl">
+          Need a fast website or custom web app for your business?
+        </p>
+        <a
+          href="/hire"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#3b66ff] px-5 py-3 text-sm font-semibold text-white shadow-glow-blue transition-all hover:bg-[#2851eb] active:scale-[0.98]"
+        >
+          Let&apos;s build it <ArrowRight className="h-4 w-4" />
+        </a>
       </div>
     </section>
   );
