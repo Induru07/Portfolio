@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { FloatingDock } from './components/FloatingDock';
 import { About } from './components/About';
 import { Projects } from './components/Projects';
+import { Services } from './components/Services';
 import { Skills } from './components/Skills';
 import { Experience } from './components/Experience';
 import { ContactCTA } from './components/ContactCTA';
@@ -50,6 +51,8 @@ function PortfolioHome() {
 
         {/* Featured Projects Grid ("Impressive Works") */}
         <Projects onSelectProject={(p) => setSelectedProject(p)} />
+
+        <Services />
 
         {/* Dark Bento Skills Grid ("Skills that fuel my passion") */}
         <Skills />

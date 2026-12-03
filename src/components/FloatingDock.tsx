@@ -50,12 +50,12 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({ onOpenContact }) => 
   ];
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-3 py-2">
+    <div className="relative z-40 mx-auto mt-4 w-fit max-w-[calc(100vw-1rem)] px-3 py-2 md:fixed md:bottom-6 md:left-1/2 md:mx-0 md:mt-0 md:-translate-x-1/2 md:z-50">
       <motion.nav
         initial={{ y: 50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.6, duration: 0.5, ease: 'easeOut' }}
-        className="glass-dock rounded-full px-3 py-2 flex items-center gap-1 sm:gap-2 shadow-2xl"
+        className="glass-dock flex items-center gap-1 rounded-full px-2 py-1.5 shadow-2xl sm:gap-2 sm:px-3 sm:py-2"
         role="navigation"
         aria-label="Quick Navigation Dock"
       >
@@ -137,7 +137,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({ onOpenContact }) => 
 
         {/* Socials: GitHub */}
         <div
-          className="relative"
+          className="relative hidden sm:block"
           onMouseEnter={() => setHoveredIdx(100)}
           onMouseLeave={() => setHoveredIdx(null)}
         >
@@ -166,7 +166,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({ onOpenContact }) => 
 
         {/* Socials: LinkedIn */}
         <div
-          className="relative"
+          className="relative hidden sm:block"
           onMouseEnter={() => setHoveredIdx(101)}
           onMouseLeave={() => setHoveredIdx(null)}
         >

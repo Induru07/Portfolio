@@ -33,17 +33,23 @@ export const ContactCTA: React.FC<ContactCTAProps> = ({ onOpenContact }) => {
           <br />
           Let's talk
         </h2>
-        <p className="mt-4 text-sm text-neutral-500">
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-neutral-500">
           Prefer a quick chat?{' '}
           <a
             href="https://wa.me/94710334085?text=Hi%20Induru%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project."
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-neutral-700 transition-colors hover:text-[#3b66ff]"
+            className="inline-flex items-center gap-1 font-semibold text-neutral-700 transition-colors hover:text-[#3b66ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b66ff] focus-visible:ring-offset-2"
           >
             Chat on WhatsApp <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
-        </p>
+          <a
+            href="/hire"
+            className="inline-flex items-center gap-1 font-semibold text-neutral-900 underline underline-offset-4 transition-colors hover:text-[#3b66ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b66ff] focus-visible:ring-offset-2"
+          >
+            Discuss a Project <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </div>
 
       {/* Horizontal Divider Line with Floating Blue Circle Button Overlapping */}

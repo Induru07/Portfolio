@@ -48,7 +48,7 @@ export const About: React.FC<AboutProps> = ({ onOpenContact }) => {
             {portfolioData.profile.bioDetailed}
           </p>
 
-          <div className="mt-8 flex items-center gap-6">
+          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
             <a
               href="#skills"
               className="group inline-flex items-center gap-2 text-sm font-semibold text-neutral-900 hover:text-[#3b66ff] transition-colors"

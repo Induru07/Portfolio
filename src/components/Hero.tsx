@@ -51,13 +51,10 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
               </span>
               <a
                 href="/hire"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-neutral-900/35 px-3 py-1.5 text-[11px] font-medium text-white/90 shadow-sm backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-neutral-900/55 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-neutral-900/35 px-3 py-1.5 text-[11px] font-medium text-white/90 shadow-sm backdrop-blur-sm transition-colors hover:border-white/50 hover:bg-neutral-900/55 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <span className="relative flex h-2 w-2" aria-hidden="true">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                Available for freelance projects
+                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                Open to selected freelance projects
                 <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -79,10 +76,20 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
               }}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-4 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white hover:text-neutral-900"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-4 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-white hover:text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-600"
             >
-              <span>View projects</span>
+              <span>View Projects</span>
               <ArrowDown className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </motion.a>
+
+            <motion.a
+              href="/hire"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-neutral-900 shadow-lg transition-colors hover:bg-neutral-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-600"
+            >
+              <span>Hire Me</span>
+              <span aria-hidden="true">↗</span>
             </motion.a>
 
             <motion.a
@@ -90,7 +97,7 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToProjects }) => {
               download="Induru-Adeesha-CV.pdf"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center gap-2 rounded-full border border-white/35 bg-neutral-900/75 px-4 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-neutral-900"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/35 bg-neutral-900/75 px-4 py-2.5 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-colors hover:bg-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <span>Download CV</span>
               <Download className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
