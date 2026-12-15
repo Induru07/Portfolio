@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { FloatingDock } from './components/FloatingDock';
 import { About } from './components/About';
 import { Projects } from './components/Projects';
+import { SideProjects } from './components/SideProjects';
 import { Services } from './components/Services';
 import { Skills } from './components/Skills';
 import { Experience } from './components/Experience';
@@ -51,6 +52,8 @@ function PortfolioHome() {
 
         {/* Featured Projects Grid ("Impressive Works") */}
         <Projects onSelectProject={(p) => setSelectedProject(p)} />
+
+        <SideProjects />
 
         <Services />
 
